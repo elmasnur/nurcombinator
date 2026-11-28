@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
       })
 
       if (res.ok) sent++
-      else console.error(`Failed to send to ${email}:`, await res.text())
+      else console.error(`Failed to send digest (user ${pref.user_id}), status ${res.status}`)
     }
 
     return new Response(JSON.stringify({ sent, total: prefs.length }), {
