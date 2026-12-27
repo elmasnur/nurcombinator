@@ -83,6 +83,7 @@ export default function Auth() {
             {isLogin ? t('auth.register') : t('auth.login')}
           </button>
         </p>
+        <a href="/yasal/2027.html" target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-muted-foreground underline underline-offset-4">{t("legalNotice")}</a>
       </div>
     </div>
   );
