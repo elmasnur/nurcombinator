@@ -17,6 +17,7 @@ import { getUserFriendlyError } from '@/lib/error-utils';
 import { toast } from 'sonner';
 import { MapPin, Clock, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import { useLocalizedNavigate, useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 
 export default function OpenCallDetail() {
@@ -106,6 +107,7 @@ export default function OpenCallDetail() {
           ) : (
             <div className="space-y-4">
               <h3 className="font-display text-lg font-semibold">{t('openCallDetail.applyTitle')}</h3>
+              <CollectionPrivacyNotice context="application" />
               <div>
                 <Label>{t('openCallDetail.message')} *</Label>
                 <Textarea value={message} onChange={e => setMessage(e.target.value)} minLength={50} maxLength={1200} placeholder={t('openCallDetail.messagePlaceholder')} className="mt-1 bg-secondary border-border" rows={5} />

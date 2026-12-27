@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { getUserFriendlyError } from '@/lib/error-utils';
 import { Bell, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import { useLocalizedPath } from '@/hooks/useLocalizedNavigate';
 
 interface ChecklistItem { title: string; done: boolean; }
@@ -205,6 +206,7 @@ function DashboardContent() {
               <p className="text-sm text-muted-foreground">{t('dashboard.checkinOwnerOnly')}</p>
             ) : (
               <>
+                <CollectionPrivacyNotice context="checkin" />
                 <div className="grid grid-cols-2 gap-2">
                   <Input placeholder={t('dashboard.metricName')} value={metricName} onChange={e => setMetricName(e.target.value)} className="bg-secondary border-border text-sm" />
                   <Input placeholder={t('dashboard.metricValue')} value={metricValue} onChange={e => setMetricValue(e.target.value)} className="bg-secondary border-border text-sm" />

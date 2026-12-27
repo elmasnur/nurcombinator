@@ -28,6 +28,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <div className="pb-5 text-center text-sm text-muted-foreground"><a href="/yasal/2027.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t("legalNotice")}</a></div>
     </footer>
   );
 }
