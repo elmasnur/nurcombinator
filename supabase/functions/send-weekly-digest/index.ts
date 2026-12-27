@@ -6,6 +6,10 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
 
+// Optional delivery remains paused until independent consent, IYS applicability,
+// unsubscribe evidence and parent-project visibility review have been approved.
+const WEEKLY_DIGEST_RELEASE_APPROVED = false
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
@@ -21,6 +25,13 @@ Deno.serve(async (req) => {
   if (providedBearer !== SERVICE_ROLE && cronSecret !== SERVICE_ROLE) {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 401,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+
+  if (!WEEKLY_DIGEST_RELEASE_APPROVED) {
+    return new Response(JSON.stringify({ sent: 0, status: 'legal_release_pending' }), {
+      status: 503,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
@@ -48,8 +59,9 @@ Deno.serve(async (req) => {
 
     const { data: openCalls } = await supabase
       .from('open_calls')
-      .select('id,title,call_type,location_mode')
+      .select('id,title,call_type,location_mode,projects!inner(visibility)')
       .eq('status', 'open')
+      .eq('projects.visibility', 'public')
       .order('created_at', { ascending: false })
       .limit(10)
 

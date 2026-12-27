@@ -16,3 +16,11 @@
  
 ## Kontrol
 `node --test scripts/legal-2027.test.mjs` (statik metin, erişim bağlantısı, haricî gömülü içerik yokluğu; hukuk onayı veya runtime test değildir). Ayrıca repo mevcut test/lint/build ve tarayıcıda giriş/çıkış/yerel veri/bağlantı/mobil kontrolleri yapılmalıdır.
+
+## Veri toplama, görünürlük ve haftalık özet
+- [ ] Hesap, profil, proje, açık çağrı, başvuru, check-in ve bildirim/rapor arayüzleri toplama öncesinde ürüne özgü TR/EN hassas/üçüncü kişi verisi uyarısı ve aydınlatma taslağına erişim sağlar.
+- [ ] Yeni proje oluştururken varsayılan private; kullanıcı bilinçli olarak farklı görünürlük seçebilir. Mevcut projelerin görünürlüğü veya RLS/DB şeması değişmez. RLS ve gerçek alan görünürlüğü doğrulaması yayın kapısıdır.
+- [ ] Önceki profil arayüzünde haftalık özet varsayılan true ve sıradan profil kaydetme işlemi preference upsert yapıyordu. Bu draft'ta varsayılan off, sıradan kaydetme preference işlemi yapmıyor, mevcut doğrulanmış true tercih yalnız ayrı bilinçli kapatma ile false olabilir. Mevcut tercih kayıtları değiştirilmedi veya yeni açık rıza sayılmadı.
+- [ ] Haftalık özet edge kodu yetkili istekte bile `WEEKLY_DIGEST_RELEASE_APPROVED=false` ile gönderim/veri sorgulaması öncesinde 503 döndürür. Bu yalnız draft dalındaki öneridir; mevcut üretim davranışını değiştirmedi. Kullanıcı/ürün sahipleri, bu geçici durdurma ve ticari/işlemsel ileti ayrımını yayın öncesi onaylamalı.
+- [ ] Eski service-role sorgusu açık çağrılarda ana projenin visibility filtresini doğrulamıyordu. Draft buna projects!inner(visibility) public filtresi ekler; gerçek ilişki/RLS ve query davranışı test edilmeden yeterli sayılmaz. Gönderim tekrar açılmadan önce public parent-project kontrolü, grup/rol erişimi, içerik minimizasyonu, e-posta sahipliği, seçilmiş onay sürümü, gerçek ret/iptal ve gerektiğinde IYS kanıtı test edilmeli. Yasal kapının true yapılması ayrı inceleme gerektirir.
+- [ ] Tercih sorgusu hata verirse kapatma devreye girmez ve hata gösterilir; üretim verisi/üye hesaplarına erişim yapılmadı.

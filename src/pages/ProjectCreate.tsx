@@ -13,6 +13,7 @@ import { slugify } from '@/lib/helpers';
 import { getUserFriendlyError } from '@/lib/error-utils';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 
 const PROJECT_TYPES: ProjectType[] = ['content','app','community','open_source','education','media','other'];
@@ -25,7 +26,7 @@ function ProjectCreateForm() {
   const [summary, setSummary] = useState('');
   const [description, setDescription] = useState('');
   const [type, setType] = useState<ProjectType>('other');
-  const [visibility, setVisibility] = useState<ProjectVisibility>('public');
+  const [visibility, setVisibility] = useState<ProjectVisibility>('private');
   const [stage, setStage] = useState<StageKey>('niyet_istikamet');
   const [tags, setTags] = useState('');
   const [loading, setLoading] = useState(false);
@@ -52,6 +53,7 @@ function ProjectCreateForm() {
     <div className="container mx-auto max-w-lg px-4 py-8">
       <h1 className="mb-6 font-display text-2xl font-bold">{t('projectCreate.title')}</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
+        <CollectionPrivacyNotice context="project" />
         <div>
           <Label>{t('projectCreate.name')} *</Label>
           <Input value={title} onChange={e => setTitle(e.target.value)} required maxLength={120} className="mt-1 bg-secondary border-border" />

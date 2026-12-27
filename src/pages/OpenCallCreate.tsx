@@ -12,6 +12,7 @@ import { CallType, LocationMode, ProjectVisibility } from '@/lib/types';
 import { getUserFriendlyError } from '@/lib/error-utils';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 
 const CALL_TYPES: CallType[] = ['core','volunteer','short_task','advisor'];
@@ -59,6 +60,7 @@ function OpenCallForm() {
     <div className="container mx-auto max-w-lg px-4 py-8">
       <h1 className="mb-6 font-display text-2xl font-bold">{t('openCallCreate.title')}</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
+        <CollectionPrivacyNotice context="openCall" />
         <div>
           <Label>{t('openCallCreate.roleTitle')} *</Label>
           <Input value={title} onChange={e => setTitle(e.target.value)} required maxLength={120} className="mt-1 bg-secondary border-border" />

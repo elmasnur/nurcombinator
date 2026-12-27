@@ -1,4 +1,17 @@
 {
+  "legalCollection": {
+      "account": "E-posta ve görünen ad hesap için işlenir. Kayıt olmak pazarlama veya özel nitelikli veri işleme izni değildir.",
+      "project": "Projenizin görünürlük seçimine göre içerik başka kişilere açılabilir. Kamuya açık içerikler kopyalanabilir; dinî kanaat, ibadet, sağlık veya üçüncü kişi verilerini izinsiz eklemeyin.",
+      "profile": "Profil bilgileri erişim/görünürlük kurallarına göre başka üyelere görünebilir. Yalnız gerekli bilgileri yazın; dinî kanaat, sağlık veya başkalarının verilerini eklemeyin.",
+      "openCall": "Açık çağrının içeriği görünürlük kurallarına göre ziyaretçilere veya üyelere açılabilir. Özel nitelikli veya üçüncü kişi verilerini paylaşmayın.",
+      "application": "Başvuru mesajı ve bağlantılar yetkili proje değerlendiricileri tarafından görülebilir. Dinî kanaat, sağlık, ibadet kaydı veya başka kişisel veriler gerekmiyorsa paylaşmayın.",
+      "checkin": "Proje içi kayıtlar yetkili rol ve erişim kurallarına bağlıdır. Kişisel, dinî kanaat veya üçüncü kişi verilerini gereksiz yere yazmayın.",
+      "report": "Bildirim gerekçesi yetkili moderasyon ekibine gider. Yalnız gerekli olay bilgisini yazın; hassas verileri veya başkalarına ait kimlik bilgilerini gereksiz yere paylaşmayın.",
+      "link": "KVKK aydınlatma (2027 onay taslağı)",
+      "digestPaused": "Haftalık özet, ayrı izin ve hukuki yayın onayı tamamlanana kadar duraklatılmıştır. Önceden kayıtlı tercih, yeni açık rıza yerine geçmez; varsa tercihinizi kapatabilirsiniz.",
+      "digestUnavailable": "Özet tercihi doğrulanamadı. Bilgiler değiştirilmedi; yeniden deneyin.",
+      "digestOff": "Haftalık özet tercihiniz kapatıldı."
+  },
   "legalNotice": "KVKK, çerez ve kullanım koşulları (2027 taslağı)",
   "nav": {
     "explore": "Keşfet",

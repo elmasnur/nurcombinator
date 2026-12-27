@@ -1,4 +1,17 @@
 {
+  "legalCollection": {
+      "account": "Email and display name are processed for your account. Registering is not permission for marketing or special-category processing.",
+      "project": "Project content may be visible to others depending on visibility. Public content may be copied; do not include religious beliefs, worship, health or third-party data without authority.",
+      "profile": "Profile information may be visible to other members under access/visibility rules. Include only what is necessary; do not add religious beliefs, health or other people's data.",
+      "openCall": "Call content may be visible to visitors or members under visibility rules. Do not disclose special-category or third-party personal data.",
+      "application": "Authorized project reviewers may see your application message and links. Do not share religious beliefs, health, worship records or other personal data unnecessarily.",
+      "checkin": "Project records follow assigned role/access rules. Avoid unnecessary personal, religious-belief or third-party data.",
+      "report": "The reason is sent to authorized moderators. Include only necessary details of the issue; avoid unnecessary sensitive or third-party identifying data.",
+      "link": "Privacy notice (2027 approval draft)",
+      "digestPaused": "Weekly digest delivery is paused until separate permission and legal release approval are established. A historical preference is not new express consent; you can turn it off if previously enabled.",
+      "digestUnavailable": "Digest preference could not be verified. Nothing was changed; try again.",
+      "digestOff": "Your weekly digest preference is off."
+  },
   "legalNotice": "Privacy, cookies and terms (2027 draft)",
   "nav": {
     "explore": "Explore",

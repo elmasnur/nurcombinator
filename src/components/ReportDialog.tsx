@@ -8,6 +8,7 @@ import { Flag } from 'lucide-react';
 import { getUserFriendlyError } from '@/lib/error-utils';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import type { Database } from '@/integrations/supabase/types';
 
 type ReportTargetType = Database['public']['Enums']['report_target_type'];
@@ -49,6 +50,7 @@ export default function ReportDialog({ targetType, targetId }: ReportDialogProps
       </DialogTrigger>
       <DialogContent className="bg-card border-border">
         <DialogHeader><DialogTitle>{t('report.title')}</DialogTitle></DialogHeader>
+        <CollectionPrivacyNotice context="report" />
         <Textarea value={reason} onChange={e => setReason(e.target.value)} placeholder={t('report.placeholder')} maxLength={500} className="bg-secondary border-border" rows={3} />
         <Button onClick={handleSubmit} disabled={!reason.trim() || loading} className="bg-primary text-primary-foreground">
           {loading ? t('report.submitting') : t('report.submit')}

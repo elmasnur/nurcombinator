@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
+import CollectionPrivacyNotice from '@/components/CollectionPrivacyNotice';
 import { useLocalizedNavigate } from '@/hooks/useLocalizedNavigate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -58,6 +59,7 @@ export default function Auth() {
         <h1 className="mb-6 text-center font-display text-2xl font-bold text-gradient-gold">
           {isLogin ? t('auth.login') : t('auth.register')}
         </h1>
+        <div className="mb-4"><CollectionPrivacyNotice context="account" /></div>
         <form onSubmit={handleSubmit} className="space-y-4">
           {!isLogin && (
             <div>
@@ -83,7 +85,6 @@ export default function Auth() {
             {isLogin ? t('auth.register') : t('auth.login')}
           </button>
         </p>
-        <a href="/yasal/2027.html" target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm text-muted-foreground underline underline-offset-4">{t("legalNotice")}</a>
       </div>
     </div>
   );
